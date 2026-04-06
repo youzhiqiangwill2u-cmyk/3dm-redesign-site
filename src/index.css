@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0D0D0D;
+  --color-foreground: #FFFFFF;
+  --color-primary: #00FFFF;  /* Cyber Cyan */
+  --color-secondary: #FF00FF; /* Neon Magenta */
+  --color-accent: #00FF00;    /* Matrix Green */
+  --color-surface: #1A1A1A;   /* Card Background */
+  --color-border: #333333;
+  
+  --font-sans: "Inter", "Noto Sans SC", sans-serif;
+  --font-mono: "Space Mono", "Fira Code", monospace;
+
+  --animate-glitch: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+  
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans selection:bg-primary/30;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .cyber-grid {
+    background-image: linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  
+  .glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  }
+  
+  .glow-magenta {
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+  }
+  
+  .border-cyber {
+    @apply border border-primary/20 hover:border-primary/50 transition-colors duration-300;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
